@@ -42,12 +42,21 @@ export async function onRequestPost(context) {
     const description = String(body.description || "").trim();
     const currency = String(body.currency || "USD").trim().toUpperCase();
     const price = Number(body.price);
+    let image = String(body.image || "");
 
     if (name.length < 2) {
       return json({ error: "Please enter a product name." }, 400);
     }
     if (!(price > 0)) {
       return json({ error: "Please enter a price above zero." }, 400);
+    }
+    if (image) {
+      if (image.indexOf("data:image/jpeg;base64,") !== 0) {
+        return json({ error: "The photo must be a JPEG image." }, 400);
+      }
+      if (image.length > 300000) {
+        return json({ error: "The photo is too big. Try another one." }, 400);
+      }
     }
 
     const user = await context.env.DB
@@ -77,12 +86,12 @@ export async function onRequestPost(context) {
     }
 
     await context.env.DB
-      .prepare("INSERT INTO products (seller_id, name, description, price, currency) VALUES (?, ?, ?, ?, ?)")
-      .bind(seller.id, name, description, price, currency)
+      .prepare("INSERT INTO products (seller_id, name, description, price, currency, image) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(seller.id, name, description, price, currency, image || null)
       .run();
 
     return json({ ok: true, name: name });
   } catch (e) {
     return json({ error: "Something went wrong." }, 500);
   }
-                         }
+    }
