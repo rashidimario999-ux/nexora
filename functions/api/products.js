@@ -9,7 +9,7 @@ export async function onRequestGet(context) {
   try {
     const result = await context.env.DB
       .prepare(
-        "SELECT products.id, products.name, products.description, products.price, products.currency, sellers.shop_name, sellers.country " +
+        "SELECT products.id, products.name, products.description, products.price, products.currency, products.image, sellers.shop_name, sellers.country " +
         "FROM products " +
         "JOIN sellers ON sellers.id = products.seller_id " +
         "WHERE products.status = 'active' AND sellers.status = 'active' " +
