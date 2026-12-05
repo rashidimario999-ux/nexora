@@ -1,4 +1,13 @@
 (function () {
+  var originalArt = window.art;
+
+  window.art = function (p) {
+    if (p && p.img) {
+      return '<img src="' + p.img + '" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px;display:block">';
+    }
+    return originalArt(p);
+  };
+
   function addLive(list) {
     list.forEach(function (x) {
       var id = 1000 + Number(x.id);
@@ -12,7 +21,8 @@
         r: 0,
         k: 'New',
         a: 'phone',
-        c: 'Fashion'
+        c: 'Fashion',
+        img: x.image || ''
       });
     });
   }
