@@ -69,6 +69,7 @@
     Object.keys(v).forEach(function (n) { s += '--' + n + ':' + v[n] + ';'; });
     css += s + '}';
   });
+  css += '.mk{background:none;box-shadow:none;width:46px;color:var(--pur)}.dh .mk{color:#fff}';
   css +=
     'html.nxt .hero{background:linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g3));color:var(--hi);box-shadow:0 14px 30px var(--glow)}' +
     'html.nxt .vip,html.nxt .gl{background:linear-gradient(120deg,var(--g1),var(--g3));color:var(--hi)}' +
@@ -81,79 +82,4 @@
     'html.nxt .mk{background:none;box-shadow:none;width:46px;color:var(--a)}' +
     'html.nxt .dh .mk{color:var(--hi)}' +
     'html.nxt .bb.u{color:var(--onA)}' +
-    '.nxdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:8px;vertical-align:-3px;border:1px solid rgba(128,128,128,.5)}';
-
- css += '.sg{flex-wrap:wrap}.sg .opt{flex:1 1 calc(50% - 8px)}';
-  var st = document.createElement('style');
-  st.textContent = css;
-  document.head.appendChild(st);
-
-  var root = document.documentElement;
-  var busy = false;
-
-  function current() { return root.dataset.theme || ''; }
-
-  function applyTheme() {
-    var k = current(), T = THEMES[k];
-    root.classList.toggle('nxt', !!T);
-    var m = document.querySelector('meta[name="theme-color"]');
-    if (m && T) m.setAttribute('content', T.meta);
-  }
-
-  function decorate() {
-    if (busy) return;
-    busy = true;
-    try {
-      var k = current(), T = THEMES[k];
-      if (T) {
-        document.querySelectorAll('.hero svg.globe').forEach(function (g) {
-          if (g.getAttribute('data-nx') !== k) {
-            var n = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            n.setAttribute('class', 'globe');
-            n.setAttribute('width', '190');
-            n.setAttribute('height', '190');
-            n.setAttribute('viewBox', '0 0 190 190');
-            n.setAttribute('aria-hidden', 'true');
-            n.setAttribute('data-nx', k);
-            n.innerHTML = ART[k];
-            g.replaceWith(n);
-          }
-        });
-        document.querySelectorAll('.mk').forEach(function (mk) {
-          if (mk.getAttribute('data-nx') !== 'inf') {
-            mk.innerHTML = INF;
-            mk.setAttribute('data-nx', 'inf');
-          }
-        });
-      } else {
-        document.querySelectorAll('.mk[data-nx]').forEach(function (mk) {
-          mk.textContent = 'N';
-          mk.removeAttribute('data-nx');
-        });
-      }
-      document.querySelectorAll('.sg').forEach(function (sg) {
-        var first = sg.querySelector('button[data-a="theme"]');
-        if (!first || sg.querySelector('[data-nxb]')) return;
-        Object.keys(THEMES).forEach(function (key) {
-          var b = document.createElement('button');
-          b.className = 'opt';
-          b.setAttribute('data-a', 'theme');
-          b.setAttribute('data-v', key);
-          b.setAttribute('data-nxb', '1');
-          b.setAttribute('aria-pressed', String(current() === key));
-          b.innerHTML = '<span class="nxdot" style="background:' + THEMES[key].dot + '"></span>' + THEMES[key].name;
-          sg.appendChild(b);
-        });
-      });
-    } catch (e) {}
-    busy = false;
-  }
-
-  new MutationObserver(function () { applyTheme(); decorate(); })
-    .observe(root, { attributes: true, attributeFilter: ['data-theme'] });
-  new MutationObserver(function () { decorate(); })
-    .observe(document.body, { childList: true, subtree: true });
-
-  applyTheme();
-  decorate();
-})();
+    '.nxdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:8px;vertical-align:-3px;border:1px solid rgba(12
