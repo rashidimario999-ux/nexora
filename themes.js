@@ -83,6 +83,7 @@
     'html.nxt .bb.u{color:var(--onA)}' +
     '.nxdot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-inline-end:8px;vertical-align:-3px;border:1px solid rgba(128,128,128,.5)}';
 
+ css += '.sg{flex-wrap:wrap}.sg .opt{flex:1 1 calc(50% - 8px)}';
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
