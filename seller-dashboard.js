@@ -201,7 +201,7 @@
     var a = b.getAttribute('data-a'), p = b.getAttribute('data-p'), r;
     if (p) { S.page = p; S.menu = false; S.note = ''; render(); return; }
     if (a === 'menu') { S.menu = !S.menu; var bx = $('#nxd'); if (bx) bx.className = (S.menu ? 'mo ' : '') + (S.full ? 'fs' : ''); return; }
-    if (a === 'full') { S.full = !S.full; S.menu = false; render(); return; }
+    if (a === 'full') { window.location.href = '/'; return; }
     if (a === 'logout') { S.data = null; S.email = ''; S.password = ''; S.menu = false; S.page = 'dash'; render(); return; }
     if (a === 'pro') { S.page = 'wallet'; S.menu = false; render(); return; }
     msg('Please wait...');
