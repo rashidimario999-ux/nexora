@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f7fa">
+<title>Nexora</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:#f7f7fa;color:#0d0d14;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bg{position:fixed;top:0;left:0;width:100%;height:100%}
+.c{position:relative;display:flex;flex-direction:column;align-items:center}
+.r{fill:none;stroke-width:7;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.3s ease-in-out forwards}
+.r2{animation-delay:.5s}
+@keyframes d{to{stroke-dashoffset:0}}
+.wm{margin-top:14px;font-family:Montserrat,sans-serif;font-weight:800;font-style:italic;font-size:44px;letter-spacing:-1px;opacity:0;animation:f .7s ease 1.6s forwards}
+.tg{margin-top:6px;font-family:sans-serif;font-size:12px;letter-spacing:2.6px;opacity:0;animation:f .7s ease 1.9s forwards}
+@keyframes f{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.r{animation:none;stroke-dashoffset:0}.wm,.tg{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<svg class="bg" viewBox="0 0 390 720" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9bac6"/><stop offset="1" stop-color="#eeeef3"/></linearGradient><linearGradient id="w2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#cfd0da"/><stop offset="1" stop-color="#f3f3f7"/></linearGradient></defs><path d="M0 0L190 0C150 36 90 40 40 90C20 110 8 130 0 160Z" fill="url(#w1)"/><path d="M390 250C340 270 300 330 390 380Z" fill="url(#w2)"/><path d="M0 700C90 640 230 700 390 620L390 720L0 720Z" fill="url(#w2)"/></svg>
+<div class="c" role="status" aria-label="Loading Nexora">
+<svg width="156" height="78" viewBox="0 0 104 52" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a3c4a"/><stop offset="1" stop-color="#0d0d14"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9bbc8"/><stop offset="1" stop-color="#6f7184"/></linearGradient></defs><circle class="r r2" pathLength="1" cx="68" cy="26" r="18" stroke="url(#b)"/><circle class="r" pathLength="1" cx="36" cy="26" r="18" stroke="url(#a)"/></svg>
+<div class="wm">Nexora</div>
+<div class="tg">Trade &nbsp;•&nbsp; Shop &nbsp;•&nbsp; Earn &nbsp;•&nbsp; Grow</div>
+</div>
+<script>
+setTimeout(function () {
+  var u = null;
+  try { u = localStorage.getItem('nx_user'); } catch (e) {}
+  window.location.replace(u ? '/' : '/login.html');
+}, 2800);
+</script>
+</body>
+</html>
