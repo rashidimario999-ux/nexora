@@ -40,12 +40,16 @@ export async function onRequestPost(context) {
     const password = String(body.password || "");
     const name = String(body.name || "").trim();
     const description = String(body.description || "").trim();
-    const currency = String(body.currency || "USD").trim().toUpperCase();
+    const currency = String(body.currency || "ZMW").trim().toUpperCase();
+    const category = String(body.category || "").trim().slice(0, 40);
     const price = Number(body.price);
     let image = String(body.image || "");
 
     if (name.length < 2) {
       return json({ error: "Please enter a product name." }, 400);
+    }
+    if (!/^[A-Z]{3}$/.test(currency)) {
+      return json({ error: "Please choose a currency." }, 400);
     }
     if (!(price > 0)) {
       return json({ error: "Please enter a price above zero." }, 400);
@@ -86,8 +90,8 @@ export async function onRequestPost(context) {
     }
 
     await context.env.DB
-      .prepare("INSERT INTO products (seller_id, name, description, price, currency, image) VALUES (?, ?, ?, ?, ?, ?)")
-      .bind(seller.id, name, description, price, currency, image || null)
+      .prepare("INSERT INTO products (seller_id, name, description, price, currency, image, category) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(seller.id, name, description, price, currency, image || null, category)
       .run();
 
     return json({ ok: true, name: name });

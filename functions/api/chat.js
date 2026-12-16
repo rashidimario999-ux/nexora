@@ -44,7 +44,7 @@ export async function onRequestPost({ request, env }) {
   if (!msgs.length || msgs[msgs.length - 1].role !== 'user') return json({ error: 'bad_request' }, 400);
 
   const catalog = (Array.isArray(body.catalog) ? body.catalog : []).slice(0, LIMITS.catalog)
-    .map(p => ({ id: parseInt(p && p.id, 10), n: clean(p && p.n, 40), p: Number(p && p.p) || 0, d: Number(p && p.d) || 0, c: clean(p && p.c, 20) }))
+    .map(p => ({ id: parseInt(p && p.id, 10), n: clean(p && p.n, 40), p: Number(p && p.p) || 0, d: Number(p && p.d) || 0, c: clean(p && p.c, 30), s: clean(p && p.s, 6) }))
     .filter(p => p.id && p.n);
 
   // usage limits (best effort, kept in memory)
@@ -58,7 +58,7 @@ export async function onRequestPost({ request, env }) {
   hits.set(ip, recent.concat(now));
   dayCount++;
 
-  const catalogText = catalog.map(p => `${p.id}: ${p.n} - $${p.p} (${p.d}% off, ${p.c})`).join('\n');
+  const catalogText = catalog.map(p => `${p.id}: ${p.n} - ${p.s}${p.p} (${p.d}% off, ${p.c})`).join('\n');
   const payload = {
     systemInstruction: { parts: [{ text: SYSTEM + '\n\nCATALOG:\n' + (catalogText || '(empty)') }] },
     contents: msgs.map(m => ({ role: m.role, parts: [{ text: m.text }] })),
