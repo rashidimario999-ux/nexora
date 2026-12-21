@@ -64,7 +64,17 @@ export async function onRequestPost(context) {
     }
 
     await logLogin(context.env, email, true, "ok");
-    return json({ ok: true, email: email });
+    let token = null;
+    try {
+      const raw = new Uint8Array(24);
+      crypto.getRandomValues(raw);
+      token = toHex(raw);
+      const hash = toHex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token)));
+      await context.env.DB.prepare("UPDATE users SET session_token = ? WHERE id = ?").bind(hash, user.id).run();
+    } catch (e) {
+      token = null;
+    }
+    return json({ ok: true, email: email, token: token });
   } catch (e) {
     return json({ error: "Something went wrong." }, 500);
   }
