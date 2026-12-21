@@ -84,7 +84,7 @@ a{color:#15151d}
       var d = await r.json();
       if (d.ok || d.success) {
         try { if (rm.checked) localStorage.setItem('nx_email', e); else localStorage.removeItem('nx_email'); } catch (x) {}
-        try { localStorage.setItem('nx_user', e); } catch (x) {}
+        try { localStorage.setItem('nx_user', e); if (d.token) localStorage.setItem('nx_token', d.token); } catch (x) {}
         msg.textContent = 'Logged in. Opening Nexora...';
         window.location.href = '/';
         return;
